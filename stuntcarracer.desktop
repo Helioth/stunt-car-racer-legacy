@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=Stunt Car Racer Legacy
+Comment=The 1989 Amiga racing game, rebuilt for Linux
+Comment[fr]=Le jeu de course Amiga de 1989, reconstruit pour Linux
+Exec=stuntcarracer
+Icon=stuntcarracer
+StartupWMClass=stuntcarracer
+Categories=Game;Simulation;
+Actions=FullScreen;
+
+[Desktop Action FullScreen]
+Name=Full screen
+Name[fr]=Plein écran
+Exec=stuntcarracer --fullscreen

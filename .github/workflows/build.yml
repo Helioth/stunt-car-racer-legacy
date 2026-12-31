@@ -1,0 +1,107 @@
+# Builds and tests on Linux and on Windows at each push.  A tag v... also publishes both packages
+name: build
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+# stops at the first error, even before a "|"
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # an old system, so that the package also runs on the newer ones
+    container: ubuntu:22.04
+    steps:
+      - name: Tools
+        run: |
+          apt-get update -q
+          apt-get install -qy --no-install-recommends g++ cmake make git ca-certificates curl file python3 python3-pil libsdl2-dev libgl-dev xvfb xauth libgl1-mesa-dri desktop-file-utils librsvg2-common
+          # what SDL can use, for the package
+          apt-get install -qy --no-install-recommends libx11-dev libxext-dev libxcursor-dev libxi-dev libxfixes-dev libxrandr-dev libxss-dev \
+            libwayland-dev wayland-protocols libxkbcommon-dev libegl-dev libdecor-0-dev libpulse-dev libasound2-dev libpipewire-0.3-dev libudev-dev libdbus-1-dev
+      - uses: actions/checkout@v7
+      - name: Build
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build -j"$(nproc)" 2>&1 | tee build-linux.log
+      - name: Test
+        run: ctest --test-dir build -j"$(nproc)" --output-on-failure --output-junit "$PWD/tests-linux.xml"
+      - name: Package
+        run: packaging/appimage.sh build
+      - name: Start the package
+        run: xvfb-run -a packaging/try.sh ./*.AppImage
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: linux
+          retention-days: 7
+          path: |
+            *.AppImage
+            build-linux.log
+            tests-linux.xml
+
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build
+        run: |
+          python -m pip install -q pillow
+          cmake -S . -B build -A x64 -DPython3_EXECUTABLE="$(python -c 'import sys; print(sys.executable.replace(chr(92), "/"))')"
+          cmake --build build --config Release --parallel 2>&1 | tee build-windows.log
+      - name: Test
+        run: |
+          ctest --test-dir build -C Release -j2 --output-on-failure --output-junit "$PWD/tests-windows.xml"
+      - name: Package
+        run: |
+          NAME="StuntCarRacerLegacy-$(sed -n 's/^project(.*VERSION \([0-9.]*\).*/\1/p' CMakeLists.txt)-windows-x86_64"
+          cmake --install build --config Release --prefix "$NAME"
+          7z a -bd "$NAME.zip" "$NAME"
+      - name: Start the package
+        run: |
+          mkdir try && cd try && 7z x -bd ../*.zip > /dev/null && cd StuntCarRacerLegacy-*
+          SDL_AUDIODRIVER=dummy ./stuntcarracer.exe --check
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: windows
+          retention-days: 7
+          path: |
+            *.zip
+            build-windows.log
+            tests-windows.xml
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [linux, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          path: packages
+          merge-multiple: true
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd packages
+          sha256sum *.AppImage *.zip > SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" --title "Stunt Car Racer Legacy ${GITHUB_REF_NAME#v}" --notes-file "../docs/releases/$GITHUB_REF_NAME.md" *.AppImage *.zip SHA256SUMS.txt

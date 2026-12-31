@@ -1,0 +1,11 @@
+# Built files
+/build/
+/build.log
+
+__pycache__/
+
+# The original game, kept on this computer only
+/OriginalGames/
+*.lha
+*.adf
+*.rom

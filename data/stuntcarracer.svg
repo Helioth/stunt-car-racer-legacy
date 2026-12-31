@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="176" height="176" viewBox="0 0 22 22">
+  <!-- drawn on 22 pixels, the size of a menu: nothing smaller than what can be seen there -->
+  <rect width="22" height="22" rx="4" fill="#ffcc00"/>
+  <path d="M1 14 V9 H5 L7 4 H13 L15 9 H21 V14 Z" fill="#cc0000"/>
+  <circle cx="5.5" cy="14.5" r="4" fill="#111111"/>
+  <circle cx="16.5" cy="14.5" r="4" fill="#111111"/>
+</svg>
