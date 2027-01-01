@@ -1,5 +1,10 @@
 # Changelog
 
+## Version 1.0.1
+
+- The speed bar starts again from the left when the car is faster than the end of the dial, as on the Amiga. In version 1.0.0 it stayed full: with the boost, one no longer saw the car gain speed.
+- A saved game which has been damaged, or changed by hand, can no longer make the program read or write outside of its memory. The games saved by the program itself were never concerned.
+
 ## Version 1.0.0
 
 First version: the Amiga game of 1989, for Linux and Windows.

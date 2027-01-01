@@ -1,7 +1,7 @@
 # Stunt Car Racer Legacy.  Needs a C++ compiler, SDL 2 and OpenGL
 
 cmake_minimum_required(VERSION 3.22)
-project(StuntCarRacerLegacy VERSION 1.0.0 LANGUAGES CXX)
+project(StuntCarRacerLegacy VERSION 1.0.1 LANGUAGES CXX)
 
 if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
 	set(CMAKE_BUILD_TYPE Release)
