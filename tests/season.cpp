@@ -441,6 +441,10 @@ static void TestDamagedFiles( void )
 			CHECK(other.division >= 0 && other.division < NUM_DIVISIONS);
 		}
 	}
+	// a second list of drivers counts instead of the first one, and is checked as well
+	CHECK(read.Read(good + "positions 0 1 2 3 4 5 6 7 8 9 10 11\n") && read.Write() == good);
+	CHECK(!read.Read(good + "positions 99 1 2 3 4 5 6 7 8 9 10 11\n"));
+	CHECK(!read.Read(good + "positions 0 1 2 3 4 5 6 7 8 9 10 10\n"));
 	HallOfFame hall;
 	hall.tracks[1][7].lap.name = "Ab 1";
 	hall.tracks[1][7].lap.time = 6012;

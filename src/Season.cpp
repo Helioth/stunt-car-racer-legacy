@@ -285,6 +285,7 @@ bool Season::Read( const std::string &text )
 		else if (name == "holes_left") values >> s.holes_left;
 		else if (name == "positions")
 		{
+			seen = 0;	// a second list is checked like the first one
 			for (count = 0; count < NUM_DRIVERS && values >> s.driver_at[count]; count++)
 				if (s.driver_at[count] >= 0 && s.driver_at[count] < NUM_DRIVERS)
 					seen |= 1 << s.driver_at[count];
