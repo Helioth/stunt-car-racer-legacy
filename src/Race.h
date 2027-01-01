@@ -79,5 +79,6 @@ void StartRace( int opponent, int holes_left, int place = -1 );
 void UpdateRace( int input, bool leave );
 void PressFire( void );			// at the end
 void PauseRace( bool paused );
+int SpeedBar( int speed );		// its length in pixels
 
 #endif	/* _RACE */

@@ -179,11 +179,10 @@ static void MoveOnRoad( void )
 	ShowPrompt();
 }
 
-// In the original it falls back to its beginning when a car of the super league is faster than its end
-static void UpdateSpeedBar( void )
+// After the end of the dial it starts again from the left, as in the original: one still sees the car gain speed
+int SpeedBar( int speed )
 {
-	const int bar = (std::max(car.speed - SPEED_BAR_START, 0) * 183) >> 15;
-	race.speed_bar = std::min(bar, SPEED_BAR_WIDTH - 1);
+	return ((std::max(speed - SPEED_BAR_START, 0) * 183) >> 15) % SPEED_BAR_WIDTH;
 }
 
 static void UpdateDistance( void )
@@ -232,7 +231,7 @@ static void HangCarFromCrane( int section )
 	MoveOnRoad();
 	UpdateLaps();
 	race.updates++;
-	UpdateSpeedBar();
+	race.speed_bar = SpeedBar(car.speed);
 	race.odd_update = !race.odd_update;
 	car.ready = true;
 	UpdateEngine();
@@ -275,7 +274,7 @@ void UpdateRace( int input, bool leave )
 	UpdateEngine();
 	MoveOnRoad();
 	MoveDrawBridge(car.section, opponent.section, driving_rules.skipped);
-	UpdateSpeedBar();
+	race.speed_bar = SpeedBar(car.speed);
 	if (UpdateDamage())
 		WreckCar();
 	UpdateLaps();

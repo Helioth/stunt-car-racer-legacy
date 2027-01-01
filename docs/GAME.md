@@ -46,7 +46,7 @@ On the Amiga the space bar braked with the boost. If your fingers remember it, c
 | --- | --- |
 | Left, first line | after `L`, the lap; after `B`, what remains of the boost, shown once some of it is used |
 | Left, second line | the distance to your opponent, with a minus sign when he is behind you |
-| Middle | the speed, in miles per hour |
+| Middle | the speed, in miles per hour. At 250 the yellow line starts again from the left: add 210 to what it then shows |
 | Right, first line | the time of this lap |
 | Right, second line | the best lap of the race |
 | Left light, a flag | lit while you are winning |

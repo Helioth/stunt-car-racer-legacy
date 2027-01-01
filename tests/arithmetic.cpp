@@ -1,6 +1,7 @@
 /**************************************************************************
 
-    arithmetic.cpp - Do the tables of AmigaMath give what the original gives?
+    arithmetic.cpp - Do the tables of AmigaMath, and the speed bar, give what
+                     the original gives?
 
     A value which is wrong by one only shows once in millions of updates of a
     race, so everything is calculated here, and added up.  The sums come from
@@ -10,9 +11,12 @@
 
 #include <stdio.h>
 #include "../src/AmigaMath.h"
+#include "../src/Race.h"
 
-#define SINES		(3315597312u)
-#define POINTS		(741583058u)
+#define SINES			(3315597312u)
+#define POINTS			(741583058u)
+#define SPEED_BARS		(2772282543u)
+#define FAST_REVERSE	(-0x6f00)		// below, the bar of the original fills up: here it stays empty
 
 static uint32_t Add( uint32_t sum, int value )
 {
@@ -46,11 +50,30 @@ static uint32_t MillionPoints( void )
 	return sum;
 }
 
+// With the speeds after the end of the dial, where it starts again from the left
+static uint32_t AllSpeedBars( void )
+{
+	uint32_t sum = 0;
+	for (int speed = FAST_REVERSE; speed < 32768; speed++)
+		sum = Add(sum, SpeedBar(speed));
+	return sum;
+}
+
+static bool EmptyInReverse( void )
+{
+	for (int speed = -32768; speed < 0; speed++)
+		if (SpeedBar(speed))
+			return false;
+	return true;
+}
+
 int main( void )
 {
 	const bool sines = (AllSines() == SINES), points = (MillionPoints() == POINTS);
+	const bool bars = (AllSpeedBars() == SPEED_BARS) && EmptyInReverse();
 
 	printf("%-14s %s\n", "sines", sines ? "good" : "FAILED");
 	printf("%-14s %s\n", "distances", points ? "good" : "FAILED");
-	return (sines && points) ? 0 : 1;
+	printf("%-14s %s\n", "speed bar", bars ? "good" : "FAILED");
+	return (sines && points && bars) ? 0 : 1;
 }

@@ -41,7 +41,7 @@ A 68000 emulator executes the routines of the original, as they are in the memor
 
 | Compared | How much | Differences |
 | --- | --- | --- |
-| Races: after each update, 309 values of the cars, the damage, the clocks, the random numbers and the sounds | 45,000 races on the eight tracks, 22 million updates | the speed bar, [on purpose](#what-is-not-the-same) |
+| Races: after each update, 309 values of the cars, the damage, the clocks, the random numbers and the sounds | 45,000 races on the eight tracks, 22 million updates | the speed bar in a fast reverse, [on purpose](#what-is-not-the-same) |
 | Pictures of the races, with `--amiga` | 139,965 pictures in 112 races | 0.14 pixel out of 62,080 on average; 34 pictures with 100 to 1,074 |
 | Seasons and menus of one person, screens and tables | 1,800 seasons, then 96,000 keys pressed at random: 140,000 screens | none, but for [what was added](#what-is-not-the-same) |
 | Championship of two to eight people, screens and tables | 45,000 screens and the results of 3,900 races | none, but for [what was added](#what-is-not-the-same) |
@@ -65,8 +65,7 @@ This comparison needs the original game, so it cannot be in this repository. Wha
 
 **Errors of the Amiga version, corrected here**
 
-- The speed bar stays full above its end. On the Amiga it falls back to its beginning, which happens with the boost in the super league.
-- In a fast reverse the same bar stays empty. On the Amiga it fills up, as at full speed.
+- In a fast reverse the speed bar stays empty. On the Amiga it fills up, as at full speed.
 - After a hall of fame has been saved or loaded, *Replay* still goes back to the beginning of the season. On the Amiga it then stays where one is.
 - A championship which has been saved comes back as it was. The Amiga forgot its division, its league and its season.
 - Escape in the list of the saved games goes back to the menu. The Amiga showed the portraits, as if a game had been loaded.

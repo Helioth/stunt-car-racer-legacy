@@ -1,4 +1,4 @@
-# arithmetic: the tables.  controls, keys, sounds, season, championship: the rules.  screens, preview, races:
+# arithmetic: the tables, the speed bar.  controls, keys, sounds, season, championship: the rules.  screens, preview, races:
 # draw pictures and compare the values of whole races with the original; compare.py then compares the pictures.
 # pace: how long the races last.  clock: the same races with any number of pictures per second.
 # See ../docs/PORT.md
