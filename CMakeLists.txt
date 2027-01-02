@@ -2,7 +2,7 @@
 
 cmake_minimum_required(VERSION 3.22)
 set(CMAKE_OSX_DEPLOYMENT_TARGET 10.15 CACHE STRING "The oldest macOS which can start the program")
-project(StuntCarRacerLegacy VERSION 1.0.1 LANGUAGES CXX)
+project(StuntCarRacerLegacy VERSION 1.1.0 LANGUAGES CXX)
 
 if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
 	set(CMAKE_BUILD_TYPE Release)

@@ -1,5 +1,10 @@
 # Changelog
 
+## Version 1.1.0
+
+- **The game also runs on macOS**, from version 10.15: one application for the Macs with a processor of Apple and for those with one of Intel. It uses all the pixels of a Retina screen, and Ctrl, Cmd and F, or the green button, fill the screen.
+- On Linux and on Windows nothing changes.
+
 ## Version 1.0.1
 
 - The speed bar starts again from the left when the car is faster than the end of the dial, as on the Amiga. In version 1.0.0 it stayed full: with the boost, one no longer saw the car gain speed.
