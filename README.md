@@ -4,8 +4,6 @@
 
 ![On the Roller Coaster, behind an opponent who climbs the first wall](docs/race.png)
 
-A car hung from a crane, a road without barriers high above the ground, and a boost which is always tempting.
-
 - The league with its four divisions, the super league, practice, the hall of fame and saved games.
 - The championship for two to eight people, one after the other on the same computer.
 - The road in the full definition of your screen, up to 60 pictures per second. The race itself keeps the pace of the Amiga.
