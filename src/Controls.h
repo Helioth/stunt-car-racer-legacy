@@ -10,6 +10,14 @@
 #include <string>
 #include "FrontEnd.h"
 
+// What fills the screen with the window, and back.  On macOS the menu of the application
+// does it: there F11 shows the desktop
+#ifdef __APPLE__
+#define FULL_SCREEN_KEYS	"Ctrl+Cmd+F"
+#else
+#define FULL_SCREEN_KEYS	"F11"
+#endif
+
 void OpenControls( void );			// joysticks may also be plugged in later
 void CloseControls( void );
 

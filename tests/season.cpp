@@ -55,13 +55,12 @@ static void TestRounds( void )
 		const std::set<std::pair<int, int> > pairs(meetings.begin(), meetings.end());
 		CHECK(pairs.size() == 3);
 	}
-	int points = 0, raced = 0;
+	int points = 0;
 	while (!season.Finished())
 		season.PlayRound(true, false);
 	for (int i = 0; i < NUM_DRIVERS; i++)
 	{
 		points += season.Points(i);
-		raced += season.raced[i];
 		CHECK(season.raced[i] == 4);
 	}
 	CHECK(points == RACES_PER_SEASON * NUM_DIVISIONS * 3);

@@ -24,7 +24,7 @@ body:
     id: system
     attributes:
       label: System
-      placeholder: Windows 11, or Linux Mint 22 with Cinnamon
+      placeholder: Windows 11, macOS 26 on a MacBook Air M2, or Linux Mint 22 with Cinnamon
     validations:
       required: true
   - type: input

@@ -300,7 +300,16 @@ void ReadControls( void )
 		case SDL_JOYDEVICEREMOVED:
 			RemoveStick(event.jdevice.which);
 			break;
+#ifdef __APPLE__
+		// the window can fill the screen without this program: the keys hide the pointer, the mouse shows it again
+		case SDL_MOUSEMOTION:
+			SDL_ShowCursor(SDL_ENABLE);
+			break;
+#endif
 		case SDL_KEYDOWN:
+#ifdef __APPLE__
+			SDL_ShowCursor(SDL_DISABLE);
+#endif
 			if (FullScreenKey(event.key.keysym))
 			{
 				if (!event.key.repeat)

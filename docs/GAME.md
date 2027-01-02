@@ -100,4 +100,4 @@ Before a race, the arrows turn the picture of the track, to look at it from its 
 - Under a name which begins with `HALL`, it is the hall of fame which is saved (in a championship, first erase the `MP`). Loading it, for instance on another computer, adds its times to yours: the best ones of both are kept.
 - *Replay* needs no saved game. It goes back to the beginning of the last season or of the championship, or starts another game.
 
-They are text files, with the hall of fame, in `~/.local/share/stuntcarracer` on Linux and in `%APPDATA%\stuntcarracer` on Windows. Nothing else is written on your computer. Delete this folder to forget everything.
+They are text files, with the hall of fame, in `~/.local/share/stuntcarracer` on Linux, in `~/Library/Application Support/stuntcarracer` on macOS and in `%APPDATA%\stuntcarracer` on Windows. Nothing else is written on your computer. Delete this folder to forget everything.

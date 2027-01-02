@@ -1,4 +1,4 @@
-# Builds and tests on Linux and on Windows at each push.  A tag v... also publishes both packages
+# Builds and tests on Linux, on Windows and on macOS at each push.  A tag v... also publishes the three packages
 name: build
 
 on:
@@ -86,9 +86,56 @@ jobs:
             build-windows.log
             tests-windows.xml
 
+  mac:
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build
+        # one program for the processors of Apple and for those of Intel
+        run: |
+          python3 -m pip install -q --break-system-packages pillow
+          cmake -S . -B build -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
+          cmake --build build -j"$(sysctl -n hw.ncpu)" 2>&1 | tee build-mac.log
+      - name: Test
+        run: ctest --test-dir build -j"$(sysctl -n hw.ncpu)" --output-on-failure --output-junit "$PWD/tests-mac.xml"
+      - name: Package
+        # there is no certificate of Apple: this only seals the files
+        run: |
+          cmake --install build --prefix .
+          codesign --force --sign - "Stunt Car Racer Legacy.app"
+          ditto -c -k --keepParent "Stunt Car Racer Legacy.app" "StuntCarRacerLegacy-$(sed -n 's/^project(.*VERSION \([0-9.]*\).*/\1/p' CMakeLists.txt)-macos-universal.zip"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: mac
+          retention-days: 7
+          path: |
+            *.zip
+            build-mac.log
+            tests-mac.xml
+
+  # also on another Mac than the one which built it, with a processor of Intel and an older system
+  mac-start:
+    needs: mac
+    strategy:
+      fail-fast: false
+      matrix:
+        system: [macos-26, macos-15-intel]
+    runs-on: ${{ matrix.system }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: mac
+      - name: Start the package
+        run: |
+          ditto -x -k ./*.zip .
+          SDL_AUDIODRIVER=dummy "Stunt Car Racer Legacy.app/Contents/MacOS/stuntcarracer" --check
+
   release:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [linux, windows]
+    needs: [linux, windows, mac, mac-start]
     runs-on: ubuntu-latest
     permissions:
       contents: write

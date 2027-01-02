@@ -376,6 +376,9 @@ std::string SaveFolder::Default( void )
 #ifdef _WIN32
 	const wchar_t *data = _wgetenv(L"APPDATA");
 	return ((data ? fs::path(data) : fs::path(".")) / "stuntcarracer").u8string();
+#elif defined(__APPLE__)
+	const char *home = getenv("HOME");
+	return std::string(home ? home : ".") + "/Library/Application Support/stuntcarracer";
 #else
 	const char *data = getenv("XDG_DATA_HOME"), *home = getenv("HOME");
 	if (data && data[0] == '/') return std::string(data) + "/stuntcarracer";

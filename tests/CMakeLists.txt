@@ -41,6 +41,9 @@ foreach(road RANGE 7)
 endforeach()
 set_tests_properties(${drawing} PROPERTIES FIXTURES_SETUP drawn)
 
+# the python3 of the terminal, which has Pillow, and not another one of the same computer
+set(Python3_FIND_UNVERSIONED_NAMES FIRST)
+set(Python3_FIND_FRAMEWORK LAST)
 find_package(Python3 COMPONENTS Interpreter)
 if(Python3_FOUND)
 	add_test(NAME pictures COMMAND Python3::Interpreter ${CMAKE_CURRENT_SOURCE_DIR}/compare.py ${DRAWN})

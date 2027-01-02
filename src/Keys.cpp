@@ -136,7 +136,7 @@ static void DrawKeys( AmigaScreen &screen, const std::string &name, bool alone, 
 	screen.background = -1;
 	Centred(screen, 19, "The arrows and Space drive too", HELP_COLOUR);
 	Centred(screen, 20, "P pause       Esc leave a race", HELP_COLOUR);
-	Centred(screen, 21, "F11 full screen", HELP_COLOUR);
+	Centred(screen, 21, FULL_SCREEN_KEYS " full screen", HELP_COLOUR);
 	if (!alone)
 		Centred(screen, 22, "Left/Right another player", HELP_COLOUR);
 	Centred(screen, 23, message, MENU_ORANGE);

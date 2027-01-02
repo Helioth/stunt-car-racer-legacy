@@ -59,8 +59,11 @@ static int WindowHeight( void )
 
 static SDL_Window *MakeWindow( const char *title, bool full_screen, bool smooth_edges )
 {
-	const Uint32 flags = SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE | (full_screen ? SDL_WINDOW_FULLSCREEN_DESKTOP : 0);
+	Uint32 flags = SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE | (full_screen ? SDL_WINDOW_FULLSCREEN_DESKTOP : 0);
 	const int height = WindowHeight();
+#ifdef __APPLE__
+	flags |= SDL_WINDOW_ALLOW_HIGHDPI;		// all the pixels of a Retina screen
+#endif
 
 	SDL_GL_SetAttribute(SDL_GL_DOUBLEBUFFER, 1);
 	SDL_GL_SetAttribute(SDL_GL_MULTISAMPLEBUFFERS, smooth_edges ? 1 : 0);
@@ -132,16 +135,35 @@ void BeginPicture( void )
 	glViewport((width - w) / 2, (height - h) / 2, w, h);
 }
 
+static void WaitUntil( double time )
+{
+	const double left = time - Seconds();
+	if (left > 0.0)
+		SDL_Delay(static_cast<Uint32>(left * 1000.0));
+}
+
 // Never above 60 pictures per second, whatever the screen; when the screen gives the
 // pace itself, at 60 pictures, the time is already spent and there is nothing to wait for
 void EndPicture( void )
 {
-	const double time = 1.0 / PICTURES_PER_SECOND - (vertical_sync ? 0.002 : 0.0);
+	const double time = 1.0 / PICTURES_PER_SECOND;
 
+#ifdef __APPLE__
+	// here SDL always shows the picture at the next refresh of the screen.  Where there are many more than 60 of
+	// them per second, as on a MacBook Pro, some must go by first, always as many: else the movement is uneven
+	static double shown;
+	SDL_DisplayMode mode;
+	if (vertical_sync)
+	{
+		if ((SDL_GetCurrentDisplayMode(SDL_GetWindowDisplayIndex(window), &mode) == 0) && (mode.refresh_rate > 80))
+			WaitUntil(shown + 0.75 * time);
+		SDL_GL_SwapWindow(window);
+		shown = Seconds();
+		return;
+	}
+#endif
 	SDL_GL_SwapWindow(window);
-	const double left = picture_start + time - Seconds();
-	if (left > 0.0)
-		SDL_Delay(static_cast<Uint32>(left * 1000.0));
+	WaitUntil(picture_start + time - (vertical_sync ? 0.002 : 0.0));
 }
 
 

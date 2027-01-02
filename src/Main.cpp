@@ -19,9 +19,13 @@
 
 #define TITLE				"Stunt Car Racer Legacy"
 
+#ifdef __APPLE__
+void RemoveServicesMenu( void );		// in Mac.mm
+#endif
+
 static const char usage[] =
 	"Usage: stuntcarracer [options]\n"
-	"  -f, --fullscreen   fill the screen (F11 changes it at any time)\n"
+	"  -f, --fullscreen   fill the screen (" FULL_SCREEN_KEYS " changes it at any time)\n"
 	"  -a, --amiga        the pixels of the Amiga, and only the pictures which it showed\n"
 	"  -r, --rough        no smooth edges, for a slow graphics card\n"
 	"  -s, --silent       no sound\n"
@@ -46,7 +50,7 @@ static bool ReadOptions( int count, char **words, Options *options )
 
 	for (int i = 1; i < count; i++)
 	{
-		bool found = false;
+		bool found = !strncmp(words[i], "-psn_", 5);		// macOS may add it when it starts an application for the first time
 		for (size_t n = 0; n < sizeof(known) / sizeof(known[0]); n++)
 			if (!strcmp(words[i], known[n].letter) || !strcmp(words[i], known[n].word))
 				*known[n].option = found = true;
@@ -74,7 +78,7 @@ static std::string DataFolder( void )
 static void ShowIcon( const std::string &file )
 {
 	AmigaPicture picture;
-	if (!picture.Load(file))
+	if (!strcmp(SDL_GetPlatform(), "Mac OS X") || !picture.Load(file))		// there the application has its own one
 		return;
 	std::vector<uint32_t> pixels(picture.pixels.size());
 	for (size_t i = 0; i < pixels.size(); i++)
@@ -142,6 +146,9 @@ int main( int count, char **words )
 		fprintf(stderr, "%s\n", SDL_GetError());
 		return 1;
 	}
+#ifdef __APPLE__
+	RemoveServicesMenu();
+#endif
 	if (SDL_InitSubSystem(SDL_INIT_AUDIO) != 0)
 		fprintf(stderr, "No sound: %s\n", SDL_GetError());
 	const int result = Play(options);
