@@ -39,7 +39,7 @@ The packages are not signed. Windows may ask for a confirmation at the first sta
 ### Where it was tried
 
 - **Linux**: Debian 12 and 13, Ubuntu 22.04, 24.04 and 26.04, Fedora 45, openSUSE Tumbleweed and Arch Linux, in containers with a virtual screen. It needs a system of 2022 or later.
-- **macOS**: versions 15, 26 and 27, with both kinds of processors, on the virtual Macs of GitHub. It is made for macOS 10.15 and later.
+- **macOS**: versions 15, 26 and 27 with a processor of Apple, version 15 with one of Intel, on the virtual Macs of GitHub. It is made for macOS 10.15 and later.
 - **Windows**: on the machines of GitHub, and with Wine on Linux.
 
 The game has not been on a real Mac yet, and nobody has played for long on a real computer with Windows. If you do, please [tell how it runs](https://github.com/Helioth/stunt-car-racer-legacy/issues), even when all is well.
